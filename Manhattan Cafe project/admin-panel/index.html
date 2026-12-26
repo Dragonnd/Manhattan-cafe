@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111110">
+  <title>Admin Kasir | Manhattan Cafe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+  <script src="./admin.js" defer></script>
+</head>
+<body>
+  <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+    <form class="login-card" id="loginForm">
+      <a class="brand brand-login" href="../index.html" aria-label="Manhattan Cafe">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Manhattan<span class="brand-gold">Cafe</span></span>
+      </a>
+      <span class="eyebrow">RUANG KASIR</span>
+      <h1 id="loginTitle">Selamat datang.</h1>
+      <p>Masukkan PIN admin untuk memantau pesanan Manhattan Cafe.</p>
+      <label for="adminPin">PIN admin</label>
+      <input id="adminPin" name="adminPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="32" required>
+      <p class="login-error" id="loginError" role="alert" hidden></p>
+      <button class="button button-primary login-submit" id="loginSubmit" type="submit">Masuk ke panel <span aria-hidden="true">→</span></button>
+      <a class="back-link" href="../index.html">Kembali ke website</a>
+    </form>
+  </section>
+
+  <main class="dashboard" id="dashboard" hidden>
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="Manhattan Cafe">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Manhattan<span class="brand-gold">Cafe</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="connection" id="connectionStatus" role="status"><span class="connection-dot"></span><span id="connectionText">Terhubung</span></span>
+        <time class="clock" id="liveClock">--:--:--</time>
+        <button class="button button-outline" id="refreshButton" type="button"><span aria-hidden="true">↻</span> Segarkan</button>
+        <a class="button button-outline sheet-link" href="https://docs.google.com/spreadsheets/d/1h464ViGUinzwmbgIgzyy_u0QSiloTRV7FDpP1vQCvcg/edit" target="_blank" rel="noopener noreferrer">Spreadsheet <span aria-hidden="true">↗</span></a>
+        <button class="icon-button" id="lockButton" type="button" aria-label="Kunci panel" title="Kunci panel">⌑</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="page-heading">
+        <div>
+          <span class="eyebrow">PUSAT KONTROL &middot; KASIR</span>
+          <h1>Pantau pesanan.</h1>
+          <p>Pesanan pelanggan yang masuk akan tampil di sini setelah tersimpan di spreadsheet.</p>
+        </div>
+        <p class="last-updated">Pembaruan terakhir <strong id="lastUpdated">Belum ada</strong><span>Otomatis setiap 30 detik</span></p>
+      </section>
+
+      <section class="stats-grid" aria-label="Ringkasan pesanan">
+        <article class="stat-card">
+          <span class="stat-label">Total pesanan</span>
+          <strong class="stat-value" id="statTotal">0</strong>
+          <span class="stat-note">Maks. 500 pesanan terbaru</span>
+          <span class="stat-icon" aria-hidden="true">▤</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Pesanan hari ini</span>
+          <strong class="stat-value" id="statToday">0</strong>
+          <span class="stat-note" id="todayLabel">Hari ini</span>
+          <span class="stat-icon" aria-hidden="true">◷</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Omzet hari ini</span>
+          <strong class="stat-value stat-currency" id="statRevenue">Rp0</strong>
+          <span class="stat-note">Berdasarkan pesanan masuk</span>
+          <span class="stat-icon" aria-hidden="true">Rp</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Pembayaran cash hari ini</span>
+          <strong class="stat-value" id="statCash">0</strong>
+          <span class="stat-note" id="statQris">QRIS: 0 pesanan</span>
+          <span class="stat-icon" aria-hidden="true">◈</span>
+        </article>
+      </section>
+
+      <section class="orders-panel" aria-labelledby="ordersTitle">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">TRANSAKSI MASUK</span>
+            <h2 id="ordersTitle">Daftar pesanan</h2>
+          </div>
+          <span class="record-count" id="recordCount">0 pesanan</span>
+        </div>
+        <div class="toolbar">
+          <div class="date-filters" role="group" aria-label="Filter tanggal">
+            <button type="button" class="filter-chip is-active" data-date-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="filter-chip" data-date-filter="today" aria-pressed="false">Hari ini</button>
+          </div>
+          <label class="date-input-wrap" for="dateFilter"><span aria-hidden="true">▦</span><input id="dateFilter" type="date" aria-label="Pilih tanggal pesanan"></label>
+          <label class="select-wrap" for="paymentFilter">
+            <span class="visually-hidden">Filter pembayaran</span>
+            <select id="paymentFilter">
+              <option value="all">Semua pembayaran</option>
+              <option value="Cash">Cash</option>
+              <option value="QRIS">QRIS</option>
+            </select>
+          </label>
+          <label class="search-wrap" for="orderSearch">
+            <span aria-hidden="true">⌕</span>
+            <input id="orderSearch" type="search" placeholder="Cari nama, menu, meja...">
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pesanan</th>
+                <th>Waktu</th>
+                <th>Pelanggan / meja</th>
+                <th>Menu</th>
+                <th>Catatan</th>
+                <th>Pembayaran</th>
+                <th class="amount-heading">Total</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-icon" aria-hidden="true">☕</span>
+            <strong id="emptyTitle">Belum ada pesanan</strong>
+            <p id="emptyMessage">Pesanan baru akan muncul setelah terkirim dari halaman pelanggan.</p>
+          </div>
+          <div class="table-error" id="tableError" role="alert" hidden></div>
+        </div>
+        <footer class="panel-footer"><span>Data tersinkron dari tab <strong>Pesanan</strong> di Google Sheets.</span><span id="visibleCount">Menampilkan 0 pesanan</span></footer>
+      </section>
+      <p class="page-footer">Manhattan Cafe <span aria-hidden="true">·</span> Dashboard kasir</p>
+    </div>
+  </main>
+  <dialog class="delete-dialog" id="deleteOrderDialog" aria-labelledby="deleteDialogTitle">
+    <span class="eyebrow">KONFIRMASI HAPUS</span>
+    <h2 id="deleteDialogTitle">Hapus pesanan ini?</h2>
+    <p id="deleteDialogMessage">Pesanan akan dihapus permanen dari spreadsheet.</p>
+    <p class="delete-dialog-error" id="deleteDialogError" role="alert" hidden></p>
+    <div class="delete-dialog-actions">
+      <button class="button button-outline" id="cancelDeleteButton" type="button">Batal</button>
+      <button class="button button-danger" id="confirmDeleteButton" type="button">Hapus pesanan</button>
+    </div>
+  </dialog>
+</body>
+</html>

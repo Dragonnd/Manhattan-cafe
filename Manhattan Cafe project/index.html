@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manhattan Cafe - A Quiet Somewhere</title>
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- JS AND CSS -->
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js?v=20261029-1207" defer></script>
+ 
+</head>
+<body>
+
+    <!--------HTML START------->
+    <div class="scroll-progress" role="progressbar" aria-label="Progres gulir halaman"
+        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+    <nav id="siteNav">
+        <a class="logo" href="#home" aria-label="Beranda Manhattan Cafe">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span>Manhattan<span style="color:#B99A52">Cafe</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks" aria-label="Navigasi utama">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+        </ul>
+        <button class="nav-review-btn" type="button" id="navReviewBtn" aria-label="Buka keranjang" aria-expanded="false" aria-controls="cart">
+            <span class="cart-label">Keranjang</span>
+            <span id="cartCount" aria-label="Jumlah item di keranjang">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi"
+            aria-expanded="false" aria-controls="navLinks">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-grid-pattern" aria-hidden="true">
+            <canvas class="hero-particles" aria-hidden="true" focusable="false"></canvas>
+        </div>
+        <div class="hero-visual">
+            <img
+                src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=85"
+                alt="Interior kedai kopi bernuansa hangat"
+                onerror="this.parentElement.classList.add('image-fallback');this.remove()"
+            >
+            <div class="hero-fallback" aria-hidden="true">A quieter moment awaits.</div>
+            <div class="hero-card">
+                <strong>☕ Beyond Coffee,</strong>
+                <small>Beyond Moments.</small>
+            </div>
+        </div>
+        <div class="hero-copy">
+            <span class="hero-rose" aria-hidden="true">✿</span>
+            <span class="eyebrow">A PLACE BEYOND ORDINARY</span>
+            <h1>
+                <span class="hero-title-line">Where silence</span>
+                <span class="hero-title-line"><span class="aurora-text">feels like home.</span></span>
+            </h1>
+            <blockquote class="hero-quote">
+                <p>A quiet corner for wandering thoughts, warm coffee, and moments that belong only to you.</p>
+                <cite>Manhattan Cafe</cite>
+            </blockquote>
+            <div class="hero-actions">
+                <a class="primary-btn" href="#menu" id="lihatProdukBtn">Lihat Menu</a>
+                <button class="secondary-btn" id="heroOpenCartBtn">Pesan Sekarang</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="about" aria-label="Tentang Manhattan Cafe">
+        <div class="about-visual">
+            <img
+                src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85"
+                alt="Suasana interior kedai kopi yang hangat dan nyaman"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('image-fallback');this.remove()"
+            >
+            <img
+                class="about-avatar"
+                src="assets/manhattan-cafe.jpeg"
+                alt="Ilustrasi Manhattan Cafe"
+                loading="lazy"
+            >
+        </div>
+        <div class="about-intro">
+            <div class="section-kicker">OUR STORY</div>
+            <h2>A little room to be yourself.</h2>
+            <p>When the day feels too loud, Manhattan Cafe offers a quiet corner for wandering thoughts, warm coffee, and time that belongs only to you.</p>
+            <p>Every cup is an invitation to pause, every visit, a story of its own.</p>
+            <p>Sometimes, the most meaningful moments are the ones we allow ourselves to feel.</p>
+        </div>
+    </section>
+
+    <main id="menu">
+        <div class="heading reveal">
+            <div>
+                <div class="section-kicker">FROM MANHATTAN CAFE</div>
+                <h2>Menu Pilihan</h2>
+            </div>
+            <p>Temukan sajian untuk menemani jeda Anda.</p>
+        </div>
+
+        <div class="search-wrap reveal">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search" class="search" type="search" placeholder="Cari kopi, minuman, atau camilan..." aria-label="Cari menu">
+        </div>
+
+         <div class="cats reveal" id="categoryList">
+            <button class="active" type="button" data-category="Semua" aria-pressed="true">Semua Menu</button>
+            <button type="button" data-category="Coffee" aria-pressed="false">Coffee</button>
+            <button type="button" data-category="Non-Coffee" aria-pressed="false">Non-Coffee</button>
+            <button type="button" data-category="Tea" aria-pressed="false">Tea</button>
+            <button type="button" data-category="Camilan" aria-pressed="false">Camilan</button>
+        </div>
+
+        <div id="productGrid" class="grid"></div>
+    </main>
+
+    <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+    <aside id="cart" class="cart" aria-label="Keranjang belanja">
+        <div class="carthead">
+            <div>
+                <h2>Pesanan Kamu</h2>
+                <span class="draft-indicator" id="draftIndicator" style="display: none;">● Draf tersimpan</span>
+            </div>
+            <div class="carthead-actions">
+                <button type="button" class="clear-cart-btn" id="clearCartBtn" title="Kosongkan Pesanan">Kosongkan</button>
+                <button class="close" id="cartCloseBtn" aria-label="Tutup">✕</button>
+            </div>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="form">
+            <h3>Detail pesanan</h3>
+            <p>Isi nama dan pilih cara pembayaran.</p>
+
+            <div class="field">
+                <label for="customerName">Nama</label>
+                <input id="customerName" type="text" autocomplete="name" placeholder="Nama untuk pesanan" aria-invalid="false">
+            </div>
+
+            <div class="field">
+                <label for="tableNumber">No. meja</label>
+                <input id="tableNumber" type="number" inputmode="numeric" min="1" step="1" required placeholder="Contoh: 12" aria-invalid="false">
+            </div>
+
+            <div class="field">
+                <label for="orderNote">Catatan tambahan (opsional)</label>
+                <textarea id="orderNote" rows="3" placeholder="Contoh: tanpa gula, ya."></textarea>
+            </div>
+
+            <div class="field">
+                <span class="field-label">Cara pembayaran</span>
+                <div class="payment-methods" role="radiogroup" aria-label="Cara pembayaran">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="Cash">
+                        <span class="payment-icon">💵</span>
+                        <span><strong>Cash</strong><small>Bayar di kasir</small></span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="QRIS">
+                        <span class="payment-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm8-4h3v3h-3v-3zm4 0h2v2h-2v-2zm-4 5h2v4h-2v-4zm4-1h2v2h-2v-2zm3 0h1v5h-4v-2h3v-3zm-4-4h2v2h-2v-2z"/>
+                            </svg>
+                        </span>
+                        <span><strong>QRIS</strong><small>Scan di kasir</small></span>
+                    </label>
+                </div>
+                <p class="payment-note" id="paymentNote" aria-live="polite">Pilih metode pembayaran untuk melihat petunjuk.</p>
+            </div>
+        </div>
+
+        <div class="total">
+            <span>Total</span>
+            <span>Rp <span id="cartTotal">0</span></span>
+        </div>
+
+        <button class="checkout" id="checkoutBtn">Konfirmasi Pesanan</button>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <button class="top-btn" id="topBtn" aria-label="Kembali ke atas">↑</button>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="footer-logo" href="#home" aria-label="Beranda Manhattan Cafe">
+                    <span class="logo-mark" aria-hidden="true"></span>
+                    <span>Manhattan<span style="color:#B99A52">Cafe</span></span>
+                </a>
+                <p class="footer-tagline">Coffee • Stories • Stillness</p>
+                <p class="footer-hours">☕ Open daily: 09:00–23:00 WIB</p>
+            </div>
+
+            <div class="footer-right-col">
+                <div class="footer-info-block">
+                    <span class="footer-label">📍 Cafe Location</span>
+                    <p class="footer-text">
+                        Jl. Senja Raya No. 45, Coblong, Kota Bandung
+                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="footer-inline-link">Get directions ↗</a>
+                    </p>
+                </div>
+
+                <div class="footer-info-block">
+                    <span class="footer-label">💬 Find Us</span>
+                    <div class="footer-social-inline">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <span class="footer-dot">•</span>
+                        <a href="https://wa.me/6287859161871" target="_blank" rel="noopener noreferrer">WhatsApp: +62 878-5916-1871</a>
+                        <span class="footer-dot">•</span>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Manhattan Cafe. Zylbian Ziva.</p>
+        </div>
+    </footer>
+    <!-- HTML END -->
+
+    <!-- MODAL ALERT / NOTIFIKASI -->
+    <div id="appAlertModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-box modal-box-alert">
+            <div class="modal-icon-wrap" id="alertModalIcon">⚠️</div>
+            <h3 class="modal-title" id="alertModalTitle">Pemberitahuan</h3>
+            <p class="modal-desc" id="alertModalMessage">Pesan informasi</p>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn modal-btn-primary" id="alertModalOkBtn">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI PESANAN -->
+    <div id="orderConfirmModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-box modal-box-confirm">
+            <div class="modal-head">
+                <div class="modal-head-title">
+                    <span class="modal-head-icon">☕</span>
+                    <div>
+                        <h3>Konfirmasi Pesanan</h3>
+                        <small>Pastikan pesanan kopi dan detail pesanan Anda sudah sesuai</small>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" id="confirmModalCloseBtn" aria-label="Tutup">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="confirm-customer-card">
+                    <div class="confirm-customer-row">
+                        <span class="confirm-label">Nama Pemesan</span>
+                        <strong id="confirmCustomerName" class="confirm-val">-</strong>
+                    </div>
+                    <div class="confirm-customer-row">
+                        <span class="confirm-label">No. Meja</span>
+                        <strong id="confirmTableNumber" class="confirm-val">-</strong>
+                    </div>
+                    <div class="confirm-customer-row">
+                        <span class="confirm-label">Metode Pembayaran</span>
+                        <span id="confirmPaymentMethod" class="confirm-badge">-</span>
+                    </div>
+                    <div class="confirm-customer-row" id="confirmOrderNoteRow" hidden>
+                        <span class="confirm-label">Catatan</span>
+                        <span id="confirmOrderNote" class="confirm-val"></span>
+                    </div>
+                </div>
+
+                <div class="confirm-items-title">Daftar Pilihan Kopi & Menu</div>
+                <div class="confirm-items-list" id="confirmItemsList">
+                    <!-- Dinamis dari script.js -->
+                </div>
+
+                <div class="confirm-total-box">
+                    <span>Total Tagihan:</span>
+                    <strong id="confirmTotalAmount">Rp 0</strong>
+                </div>
+
+                <div class="confirm-notice">
+                    ℹ️ Pesanan akan disimpan ke spreadsheet Manhattan Cafe. Pembayaran dilakukan di kasir saat pesanan diterima.
+                </div>
+            </div>
+
+            <div class="modal-actions confirm-actions">
+                <button type="button" class="modal-btn modal-btn-secondary" id="confirmModalCancelBtn">✏️ Periksa Kembali</button>
+                <button type="button" class="modal-btn modal-btn-success" id="confirmModalSendBtn">Simpan Pesanan</button>
+            </div>
+        </div>
+    </div>
+</html>

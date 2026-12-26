@@ -1,0 +1,65 @@
+--ID SPREADSHEET--
+
+1h464ViGUinzwmbgIgzyy_u0QSiloTRV7FDpP1vQCvcg
+
+--ID SPREADSHEET END--
+
+--JS--
+https://script.google.com/macros/s/AKfycbyY9W7newz-fcj2Bw-IVVBnnaoXwQ_-RYfWL7qz46gWBlhoB-9TnPqkuiTdaZiWmBPk/exec
+
+
+Presentasi Rpl
+
+-Opening
+
+"asalammualaikum warahmatulahi wabarakatuh"
+
+pada kesempatan kali ini saya akan mempresentasikan karya berbentuk website yang saya buat yaitu:
+"Manhattan cafe - A Quiet Somewhere"
+
+-Explaination
+website ini merupakan konsep website fiktif yang terinspirasi dari karakter fiksi manhattan cafe di game uma musume
+yang memiliki sifat tenang, misterius, dan tidak terlalu mencolok. lalu, apa yang saya saja yang saya curahkan dari karakter
+manhattan cafe? yang pertama warna, di web ini saya mengambil warna dasar hitam, warna secondary nya cokelat, dan acsent emas.
+lalu saya juga menambahkan section about us, yang mempromosikan cafe tersebut
+
+-Fitur
+
+01-hero section
+  bagian yang menyambut pelanggan dengan tampilan elegan
+khas manhattan cafe
+
+02-navbar
+   di bagian navigation bar, yang terdiri dari home, about, menu, dan keranjang.
+yang memudahkan pengguna untuk mengakses website ini
+
+03-about section
+  bagian ini mempromosikan, sekaligus menggambarkan suasana cafe 
+
+04-category filter
+  menyortir menu yang ada di manhattan cafe seperti coffee, non-coffee
+dan lain lain
+
+05-shopping cart
+  fitur ini menyuruh pengguna untuk melengkapi detail pesanan yang terdiri dari
+nama (pelanggan), nomor meja, catatan (optional),metode pembayaran, dan pesanan mereka
+
+06-modal (order confirmation)
+  yang memberikan inormasi saat pelanggan melewatkan satu order form / belum mengisi nama atau nomor meja
+
+07-spreadsheet
+  pesanan yang di pilih pelanggan akan masuk kedalam spreadsheet, yang akan di kelola oleh atasan
+
+08-admin panel
+  web terpisah untuk memantau pesanan yang masuk kedalam spreadsheet (biasanya yang mengelola kasir)
+
+09-animasi 
+  animasi halus yang memperindah website
+
+10-search bar
+  yang memudahkan pengguna untuk mencari makanan atau minuman yang ingin dipesan
+
+-rangkuman
+web manhattan cafe adalah website form pemesanan makanan minuman cafe yang memudahkan pelanggan maupun pekerja
+web ini mempunyai 10 fitur utama yang membantu pengguna dalam memesan. Web ini di bangun menggunakan HTML, JAVA SCRIPT,
+CSS, CODE.GS
